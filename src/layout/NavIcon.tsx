@@ -7,7 +7,8 @@ import type { SidebarLink } from './navigation'
 export function NavIcon({ name }: { name: SidebarLink['icon'] }) {
   const paths: Record<SidebarLink['icon'], string> = {
     orders: 'M7 3h10v18H5V5h2m2 4h6m-6 4h6m-6 4h6',
-    products: 'm12 3 9 5-9 5-9-5 9-5Zm-9 5v9l9 5 9-5V8m-9 5v9',
+    // A triangle, a square and a circle: an assortment of different things.
+    products: 'M12 3l4.5 7.5h-9L12 3ZM3.5 14h7v7h-7zM17 14a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z',
     components: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
     // Boxes on a shelf: what the warehouse holds, and the forms to book and move it.
     stock: 'M3 4h18M3 12h18M3 20h18M5 4v8m14-8v8M5 12v8m14-8v8M9 7h6M9 15h6',
