@@ -26,6 +26,7 @@ export function ProduceButton() {
       setProgress(100)
       await queryClient.invalidateQueries({ queryKey: ['stock'] })
       await queryClient.invalidateQueries({ queryKey: ['products'] })
+      await queryClient.invalidateQueries({ queryKey: ['production'] })
     },
   })
 
@@ -86,7 +87,8 @@ export function ProduceButton() {
                   <tr>
                     <th>product</th>
                     <th>sku</th>
-                    <th>storehouse</th>
+                    <th>parts from</th>
+                    <th>booked into</th>
                     <th>result</th>
                     <th>message</th>
                   </tr>
@@ -98,7 +100,8 @@ export function ProduceButton() {
                       <td>
                         <small className="font-monospace">{row.sku}</small>
                       </td>
-                      <td>{row.storehouseId ?? ''}</td>
+                      <td>{row.storehouseName ?? ''}</td>
+                      <td>{row.bookedStorehouseName ?? ''}</td>
                       <td>
                         <span
                           className={`badge ${row.produced ? 'text-bg-success' : 'text-bg-secondary'}`}

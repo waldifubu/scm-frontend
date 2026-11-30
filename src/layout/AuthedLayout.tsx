@@ -3,6 +3,9 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, Navigate, Outlet, useRouter } from '@tanstack/react-router'
 import { logout, meQueryKey, meQueryOptions } from '../features/auth/auth'
 import { IdleLogout } from '../features/auth/IdleLogout'
+import { ProductionDot } from '../features/production/ProductionDot'
+import { useProductionStream } from '../features/production/useProductionStream'
+import { mayProduce } from '../features/stock/production'
 import { displayName } from '../shared/api/types'
 import { barStyle } from './color'
 import { AppSidebar } from './AppSidebar'
@@ -29,6 +32,9 @@ export function AuthedLayout() {
       await router.navigate({ to: '/login' })
     },
   })
+
+  const seesProduction = !!user && mayProduce(user)
+  useProductionStream(seesProduction)
 
   if (user === null) {
     return <Navigate to="/login" />
@@ -61,6 +67,7 @@ export function AuthedLayout() {
           </span>
           {user && (
             <div className="d-flex align-items-center gap-3">
+              {seesProduction && <ProductionDot userId={user.id} />}
               <span className="navbar-text">{displayName(user)}</span>
               <button
                 type="button"

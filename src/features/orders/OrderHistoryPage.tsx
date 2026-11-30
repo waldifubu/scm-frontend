@@ -15,6 +15,7 @@ import {
 } from './orderHistory'
 import type { OrderStatus } from './orders'
 import { PageTitle } from '../../layout/PageTitle'
+import { ClearableInput } from '../../shared/ui/ClearableInput'
 import { Pager } from '../../shared/ui/Pager'
 import { SortableHeader } from '../../shared/ui/SortableHeader'
 import { formatMoment } from '../../shared/lib/format'
@@ -168,15 +169,17 @@ export function OrderHistoryPage() {
           <PageTitle icon="order-history" className="me-auto">
             Order History
           </PageTitle>
-          <input
+          <ClearableInput
             type="text"
             inputMode="numeric"
-            className={`form-control form-control-sm w-auto${badOrderNo ? ' is-invalid' : ''}`}
-            style={{ maxWidth: '9rem' }}
+            className={`w-auto${badOrderNo ? ' is-invalid' : ''}`}
+            clearLabel="Clear the order number"
+            // Without Bootstrap's warning sign: it would sit under the X, and the red border says it.
+            style={{ maxWidth: '9rem', backgroundImage: 'none' }}
             placeholder="Order no."
             aria-label="Order number"
             value={filter.orderNo}
-            onChange={(event) => change({ orderNo: event.target.value })}
+            onChange={(next) => change({ orderNo: next })}
           />
           <select
             className="form-select form-select-sm w-auto"

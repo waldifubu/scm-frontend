@@ -16,6 +16,7 @@ import { meQueryOptions } from '../auth/auth'
 import { ordersQueryOptions } from '../orders/orders'
 import { searchedOrderNo } from '../picking/pickingOrders'
 import { PageTitle } from '../../layout/PageTitle'
+import { ClearableInput } from '../../shared/ui/ClearableInput'
 import { LinkedValue } from '../../shared/ui/EntityLinkAnchor'
 import { ServerTableFooter } from '../../shared/ui/ServerTableFooter'
 import { SortableHeader } from '../../shared/ui/SortableHeader'
@@ -189,14 +190,15 @@ export function OrderItemsPage() {
           <PageTitle icon="items" className="me-auto">
             Order items
           </PageTitle>
-          <input
-            className="form-control form-control-sm w-auto"
+          <ClearableInput
+            className="w-auto"
             aria-label="Search by order number"
+            clearLabel="Clear the order number"
             placeholder="Order number"
             inputMode="numeric"
             list="order-items-search-numbers"
             value={search}
-            onChange={(e) => searchFor(e.target.value)}
+            onChange={searchFor}
           />
           <datalist id="order-items-search-numbers">
             {orderNumbers.map((number) => (

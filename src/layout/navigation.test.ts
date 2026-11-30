@@ -59,6 +59,7 @@ describe('sidebarLinks for everybody else is what it was', () => {
       'Products',
       'Components',
       'Stock',
+      'Production',
       'Request Components',
       'Order History',
     ])
@@ -90,6 +91,7 @@ describe('sidebarLinks for everybody else is what it was', () => {
       'Products',
       'Components',
       'Stock',
+      'Production',
       'Request Components',
       'Order History',
       'Users',
@@ -111,6 +113,34 @@ describe('sidebarLinks for everybody else is what it was', () => {
     expect(labels('SUPPLIER').at(-1)).toBe('My Requests')
     for (const role of ['ADMIN', 'WAREHOUSE', 'MANAGER', 'LOGISTICS', 'CUSTOMER', 'DISTRIBUTOR']) {
       expect(labels(role)).not.toContain('My Requests')
+    }
+  })
+
+  it('Packages is for the warehouse and the admin - the backend refuses a manager', () => {
+    expect(labels('WAREHOUSE')).toContain('Packages')
+    expect(labels('ADMIN')).toContain('Packages')
+    expect(labels('MANAGER', 'WAREHOUSE')).toContain('Packages')
+    for (const role of ['MANAGER', 'LOGISTICS', 'SUPPLIER', 'CUSTOMER', 'DISTRIBUTOR']) {
+      expect(labels(role)).not.toContain('Packages')
+    }
+  })
+
+  it('Containers is for the warehouse, the admin and logistics - not for a manager', () => {
+    for (const role of ['WAREHOUSE', 'ADMIN', 'LOGISTICS']) {
+      expect(labels(role)).toContain('Containers')
+    }
+    expect(labels('MANAGER', 'LOGISTICS')).toContain('Containers')
+    for (const role of ['MANAGER', 'SUPPLIER', 'CUSTOMER', 'DISTRIBUTOR']) {
+      expect(labels(role)).not.toContain('Containers')
+    }
+  })
+
+  it('Production is for the roles that may produce', () => {
+    for (const role of ['ADMIN', 'MANAGER', 'WAREHOUSE']) {
+      expect(labels(role)).toContain('Production')
+    }
+    for (const role of ['LOGISTICS', 'SUPPLIER', 'CUSTOMER', 'DISTRIBUTOR']) {
+      expect(labels(role)).not.toContain('Production')
     }
   })
 

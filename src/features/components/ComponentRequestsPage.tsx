@@ -13,6 +13,7 @@ import { hasRole } from '../../shared/api/types'
 import { bookDeliveryBody, bookedLines, idsText, type BookedLine } from './bookDelivery'
 import { formatMoment, shorten } from '../../shared/lib/format'
 import { requestStatusClass } from './requestStatus'
+import { SelectPageBox } from '../../shared/ui/SelectPageBox'
 import { Chevron } from '../../shared/ui/Chevron'
 import { PageTitle } from '../../layout/PageTitle'
 import { Pager } from '../../shared/ui/Pager'
@@ -217,7 +218,17 @@ export function ComponentRequestsPage() {
               <table className="table table-striped table-sm mb-0">
                 <thead>
                   <tr>
-                    <th />
+                    <th>
+                      <SelectPageBox
+                        selected={selected}
+                        onPage={data.content
+                          .filter((row) => row.requestStatus === BOOKABLE_STATUS)
+                          .map((row) => row.id)}
+                        onChange={setSelected}
+                        label={`Select all ${BOOKABLE_STATUS} requests on this page`}
+                        emptyLabel={`No ${BOOKABLE_STATUS} request on this page`}
+                      />
+                    </th>
                     <th>id</th>
                     <th>component</th>
                     <th className="text-end">qty</th>

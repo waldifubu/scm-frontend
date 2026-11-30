@@ -11,6 +11,8 @@ export function NavIcon({ name }: { name: SidebarLink['icon'] }) {
     components: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
     // Boxes on a shelf: what the warehouse holds, and the forms to book and move it.
     stock: 'M3 4h18M3 12h18M3 20h18M5 4v8m14-8v8M5 12v8m14-8v8M9 7h6M9 15h6',
+    // A factory with its saw-tooth roof: what has been built.
+    production: 'M3 21V10l6 4v-4l6 4V5h6v16H3Zm4-3h2m4 0h2',
     packages: 'M3 7 12 3l9 4-9 5-9-5Zm0 0v10l9 4 9-4V7m-9 5v9',
     // A pallet with two cartons on it: what the page lists are the containers a shipment is made of.
     'shipment-packages': 'M4 5h7v6H4zM13 5h7v6h-7zM3 11h18v3H3zM5 14v4M12 14v4M19 14v4',

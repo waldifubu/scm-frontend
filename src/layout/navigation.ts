@@ -1,3 +1,4 @@
+import { mayProduce } from '../features/stock/production'
 import { hasRole, type UserDto } from '../shared/api/types'
 
 export type SidebarLink = {
@@ -6,6 +7,7 @@ export type SidebarLink = {
     | '/products'
     | '/components'
     | '/stock'
+    | '/production'
     | '/packages'
     | '/shipment-packages'
     | '/shippable-items'
@@ -31,6 +33,7 @@ export type SidebarLink = {
     | 'products'
     | 'components'
     | 'stock'
+    | 'production'
     | 'packages'
     | 'shipment-packages'
     | 'shippable-items'
@@ -135,8 +138,15 @@ export function sidebarLinks(user: UserDto): SidebarLink[] {
     { to: '/picking-orders', label: 'Picking orders', icon: 'picking', visible: isWarehouse },
     { to: '/order-items', label: 'Order items', icon: 'items', visible: true },
     { to: '/order-items/packable', label: 'Packable items', icon: 'packable-items', visible: true },
-    { to: '/packages', label: 'Packages', icon: 'packages', visible: true },
-    { to: '/shipment-packages', label: 'Containers', icon: 'shipment-packages', visible: true },
+    // The package items (`GET /packages`): ADMIN and WAREHOUSE, a manager is refused.
+    { to: '/packages', label: 'Packages', icon: 'packages', visible: isWarehouse },
+    // The containers (`GET /shipment-packages`): the warehouse, the admin and the planning side, which reads them.
+    {
+      to: '/shipment-packages',
+      label: 'Containers',
+      icon: 'shipment-packages',
+      visible: isWarehouse || hasRole(user, 'LOGISTICS'),
+    },
     {
       to: '/shippable-items',
       label: 'Shippable Items',
@@ -148,6 +158,8 @@ export function sidebarLinks(user: UserDto): SidebarLink[] {
     { to: '/products', label: 'Products', icon: 'products', visible: true },
     { to: '/components', label: 'Components', icon: 'components', visible: true },
     { to: '/stock', label: 'Stock', icon: 'stock', visible: isWarehouse },
+    // What was produced (`GET /production/runs`): the roles that may produce.
+    { to: '/production', label: 'Production', icon: 'production', visible: mayProduce(user) },
     // The component requests placed with suppliers (`GET /components/requests`): ADMIN and WAREHOUSE.
     { to: '/requests', label: 'Request Components', icon: 'requests', visible: isWarehouse },
     // Every status change of every order (`GET /orders/history`): the roles that may read any order.

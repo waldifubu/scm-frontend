@@ -29,6 +29,12 @@ pnpm dev
 
 Open the local URL printed by Vite. Sign-in is handled by the backend; the frontend expects the backend to set the session cookie. API requests use the same-origin `/api/1.0` path and include credentials.
 
+### Account list on the login page
+
+`VITE_SHOW_LOGIN_USERS=true` in `.env` shows the accounts above the login form; a click puts the user name into the form. It
+also needs the backend to offer the list (`app.login.account-picker.enabled=true`). A development aid: set it to
+`false` (or override it in `.env.production`) for a build others can reach. Restart `pnpm dev` after changing it.
+
 ## Available commands
 
 | Command           | Description                                            |
@@ -47,13 +53,16 @@ Open the local URL printed by Vite. Sign-in is handled by the backend; the front
 - Plan shipments and support carrier shipment and delivery workflows.
 - View storehouses and stock, and book or transfer inventory.
 - Browse products and components, and manage component requests.
+- Follow what was produced: the production history, with a dot in the navigation that appears while the page is open
+  whenever a new run is announced (Server-Sent Events).
 
 Navigation adapts to the signed-in user's roles. The backend remains responsible for authorization; hiding a page in the frontend does not grant or replace access control.
 
 ## Project structure
 
-- `src/features/` has one folder per part of the business (`auth`, `home`, `orders`, `picking`, `packing`, `shipments`, `components`, `products`, `stock`), each with its backend calls, pages, helpers and tests.
-- `src/shared/` holds what no feature owns: `api/` (`client.ts` centralizes HTTP behavior), `lib/` (formatting, paging, sorting) and `ui/` (pager, confirm modal, sortable header).
+- `src/features/` has one folder per part of the business (`auth`, `home`, `orders`, `picking`, `packing`, `shipments`, `components`, `products`, `stock`, `production`), each with its backend calls, pages, helpers and tests.
+- `src/shared/` holds what no feature owns: `api/` (`client.ts` centralizes HTTP behavior), `lib/` (formatting, paging, sorting, selecting a page of rows) and `ui/` (pager, confirm modal, sortable header,
+  clearable search field, select-all checkbox).
 - `src/layout/` is the frame around every page: sidebar, authenticated layout, page title and `navigation.ts`, which defines the role-aware navigation.
 - `src/router.tsx` configures routes and authentication guards; `src/queryClient.ts` and `src/main.tsx` start the application.
 - Focused Vitest tests live beside their subject as `*.test.ts`.

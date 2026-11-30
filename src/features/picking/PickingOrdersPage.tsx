@@ -21,6 +21,7 @@ import { ConfirmModal } from '../../shared/ui/ConfirmModal'
 import { entityLinkOf } from '../../shared/lib/entityLinks'
 import { EntityLinkAnchor } from '../../shared/ui/EntityLinkAnchor'
 import { PageTitle } from '../../layout/PageTitle'
+import { ClearableInput } from '../../shared/ui/ClearableInput'
 import { ServerTableFooter } from '../../shared/ui/ServerTableFooter'
 import { SortableHeader } from '../../shared/ui/SortableHeader'
 import {
@@ -310,15 +311,16 @@ export function PickingOrdersPage() {
         </PageTitle>
         {/* One group, so the search stays beside the stage when the title needs the room. */}
         <div className="d-flex gap-2">
-          <input
-            className="form-control form-control-sm w-auto"
+          <ClearableInput
+            className="w-auto"
+            clearLabel="Clear the order number"
             aria-label="Search by order number"
             placeholder="Order number"
             inputMode="numeric"
             list="picking-search-numbers"
             value={search}
-            onChange={(e) => {
-              setSearch(e.target.value)
+            onChange={(next) => {
+              setSearch(next)
               // The matches start at their first page.
               firstPage()
             }}

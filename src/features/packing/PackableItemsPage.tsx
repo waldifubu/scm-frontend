@@ -16,6 +16,7 @@ import { PackableItemsTable } from './PackableItemsTable'
 import { PACKABLE_SORT_KEYS } from './packableColumns'
 import { listSort, useServerTableState } from '../../shared/lib/serverTable'
 import { PageTitle } from '../../layout/PageTitle'
+import { ClearableInput } from '../../shared/ui/ClearableInput'
 import { ConfirmModal } from '../../shared/ui/ConfirmModal'
 
 /** The order number of an order or of an item, whether it sits on the item itself or on a nested `order`. */
@@ -114,14 +115,15 @@ export function PackableItemsPage() {
           <PageTitle icon="packable-items" className="me-auto">
             Packable Items
           </PageTitle>
-          <input
-            className="form-control form-control-sm w-auto"
+          <ClearableInput
+            className="w-auto"
+            clearLabel="Clear the order number"
             aria-label="Order number"
             placeholder="Order number"
             list="packable-order-numbers"
             value={orderNo}
-            onChange={(event) => {
-              setOrderNo(event.target.value)
+            onChange={(next) => {
+              setOrderNo(next)
               // The matches start at their first page.
               firstPage()
             }}

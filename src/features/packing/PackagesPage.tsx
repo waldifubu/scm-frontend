@@ -26,7 +26,9 @@ import { Chevron } from '../../shared/ui/Chevron'
 import { ordersQueryOptions } from '../orders/orders'
 import { searchedOrderNo } from '../picking/pickingOrders'
 import { PageTitle } from '../../layout/PageTitle'
+import { ClearableInput } from '../../shared/ui/ClearableInput'
 import { LoadingBar } from '../../shared/ui/LoadingBar'
+import { SelectPageBox } from '../../shared/ui/SelectPageBox'
 import { ServerTable } from '../../shared/ui/ServerTable'
 
 /**
@@ -39,6 +41,7 @@ function PackagesTable({
   columns,
   selected,
   onToggle,
+  onSelectPage,
   pagination,
   sorting,
   onPagination,
@@ -49,6 +52,8 @@ function PackagesTable({
   columns: typeof packageColumns
   selected: string[]
   onToggle: (id: string, orderNo: string) => void
+  /** The box in the head: the new selection, and the order of every row of the page by item id. */
+  onSelectPage: (next: string[], orders: Record<string, string>) => void
   pagination: PaginationState
   sorting: SortingState
   onPagination: (next: PaginationState) => void
@@ -81,6 +86,20 @@ function PackagesTable({
         colors[index] ? ({ '--bs-table-bg': colors[index] } as CSSProperties) : undefined
       }
       leading={{
+        head: (
+          <SelectPageBox
+            selected={selected}
+            onPage={items.map((item) => cell(item.id))}
+            onChange={(next) =>
+              onSelectPage(
+                next,
+                Object.fromEntries(items.map((item) => [cell(item.id), cell(item.orderNo)])),
+              )
+            }
+            label="Select all packages on this page"
+            emptyLabel="No package on this page"
+          />
+        ),
         render: (item) => (
           <input
             type="checkbox"
@@ -141,6 +160,10 @@ export function PackagesPage() {
     setSelected((current) =>
       current.includes(id) ? current.filter((value) => value !== id) : [...current, id],
     )
+  }
+  const selectPage = (next: string[], orders: Record<string, string>) => {
+    setOrderOf((current) => ({ ...current, ...orders }))
+    setSelected(next)
   }
   const chosenOrders = selected.map((id) => orderOf[id] ?? '')
   const [notice, setNotice] = useState<{ text: string; failed: boolean } | null>(null)
@@ -215,15 +238,16 @@ export function PackagesPage() {
           <PageTitle icon="packages" className="me-auto">
             Packages
           </PageTitle>
-          <input
-            className="form-control form-control-sm w-auto"
+          <ClearableInput
+            className="w-auto"
+            clearLabel="Clear the order number"
             aria-label="Search by order number"
             placeholder="Order number"
             inputMode="numeric"
             list="packages-search-numbers"
             value={search}
-            onChange={(e) => {
-              setSearch(e.target.value)
+            onChange={(next) => {
+              setSearch(next)
               // The matches start at their first page, in both lists.
               list.firstPage()
               lonely.firstPage()
@@ -292,6 +316,7 @@ export function PackagesPage() {
           columns={packageColumns}
           selected={selected}
           onToggle={toggle}
+          onSelectPage={selectPage}
           pagination={list.pagination}
           sorting={shownSorting}
           onPagination={list.setPagination}
@@ -322,6 +347,7 @@ export function PackagesPage() {
             columns={lonelyPackageColumns}
             selected={selected}
             onToggle={toggle}
+            onSelectPage={selectPage}
             pagination={lonely.pagination}
             sorting={lonely.sorting}
             onPagination={lonely.setPagination}

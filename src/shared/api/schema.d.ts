@@ -85,6 +85,42 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/api/1.0/categories': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description **Roles:** ADMIN */
+    get: operations['getCategories']
+    put?: never
+    /** @description **Roles:** ADMIN */
+    post: operations['createCategory']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/1.0/categories/{id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    /** @description **Roles:** ADMIN */
+    put: operations['updateCategory']
+    post?: never
+    /** @description **Roles:** ADMIN */
+    delete: operations['deleteCategory']
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/api/1.0/components': {
     parameters: {
       query?: never
@@ -92,7 +128,7 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** @description **Roles:** ADMIN, MANAGER, WAREHOUSE */
+    /** @description **Roles:** ADMIN, MANAGER, WAREHOUSE, LOGISTICS */
     get: operations['getComponents']
     put?: never
     /** @description **Roles:** ADMIN, MANAGER */
@@ -103,15 +139,15 @@ export interface paths {
     patch?: never
     trace?: never
   }
-  '/api/1.0/components/article/{articleNo}': {
+  '/api/1.0/components/external/{externalId}': {
     parameters: {
       query?: never
       header?: never
       path?: never
       cookie?: never
     }
-    /** @description **Roles:** ADMIN, MANAGER, WAREHOUSE */
-    get: operations['getComponentByArticleNo']
+    /** @description **Roles:** ADMIN, MANAGER, WAREHOUSE, LOGISTICS */
+    get: operations['getComponentByExternalId']
     put?: never
     post?: never
     delete?: never
@@ -146,23 +182,6 @@ export interface paths {
     }
     /** @description **Roles:** ADMIN, WAREHOUSE */
     get: operations['getRequests']
-    put?: never
-    post?: never
-    delete?: never
-    options?: never
-    head?: never
-    patch?: never
-    trace?: never
-  }
-  '/api/1.0/components/suppliers': {
-    parameters: {
-      query?: never
-      header?: never
-      path?: never
-      cookie?: never
-    }
-    /** @description **Roles:** ADMIN, MANAGER, WAREHOUSE */
-    get: operations['getSuppliers']
     put?: never
     post?: never
     delete?: never
@@ -246,7 +265,7 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** @description **Roles:** ADMIN, MANAGER, WAREHOUSE */
+    /** @description **Roles:** ADMIN, MANAGER, WAREHOUSE, LOGISTICS */
     get: operations['getComponentBySku']
     put?: never
     post?: never
@@ -436,7 +455,7 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** @description **Roles:** ADMIN, MANAGER, WAREHOUSE, LOGISTICS, CUSTOMER */
+    /** @description **Roles:** ADMIN, MANAGER, WAREHOUSE, LOGISTICS, CUSTOMER, DISTRIBUTOR */
     get: operations['getWorkflow']
     put?: never
     post?: never
@@ -453,7 +472,7 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** @description **Roles:** ADMIN, MANAGER, WAREHOUSE, LOGISTICS, CUSTOMER */
+    /** @description **Roles:** ADMIN, MANAGER, WAREHOUSE, LOGISTICS, CUSTOMER, DISTRIBUTOR, SUPPLIER */
     get: operations['getDiagram']
     put?: never
     post?: never
@@ -873,6 +892,40 @@ export interface paths {
     patch?: never
     trace?: never
   }
+  '/api/1.0/production/events': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description **Roles:** ADMIN, MANAGER, WAREHOUSE */
+    get: operations['events']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/1.0/production/runs': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** @description **Roles:** ADMIN, MANAGER, WAREHOUSE */
+    get: operations['runs']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
   '/api/1.0/products': {
     parameters: {
       query?: never
@@ -880,7 +933,7 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** @description **Roles:** ADMIN, CUSTOMER, MANAGER, WAREHOUSE */
+    /** @description **Roles:** ADMIN, CUSTOMER, MANAGER, WAREHOUSE, LOGISTICS */
     get: operations['getProducts']
     put?: never
     /** @description **Roles:** ADMIN, MANAGER */
@@ -898,7 +951,7 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** @description **Roles:** ADMIN, CUSTOMER, MANAGER, WAREHOUSE */
+    /** @description **Roles:** ADMIN, CUSTOMER, MANAGER, WAREHOUSE, LOGISTICS */
     get: operations['getProductBySku']
     put?: never
     post?: never
@@ -915,24 +968,8 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** @description **Roles:** ADMIN, CUSTOMER, MANAGER, WAREHOUSE */
+    /** @description **Roles:** ADMIN, CUSTOMER, MANAGER, WAREHOUSE, LOGISTICS */
     get: operations['getProductByArticleNo']
-    put?: never
-    post?: never
-    delete?: never
-    options?: never
-    head?: never
-    patch?: never
-    trace?: never
-  }
-  '/api/1.0/products/{id}': {
-    parameters: {
-      query?: never
-      header?: never
-      path?: never
-      cookie?: never
-    }
-    get?: never
     /** @description **Roles:** ADMIN, MANAGER */
     put: operations['updateProduct']
     post?: never
@@ -1568,8 +1605,8 @@ export interface paths {
       path?: never
       cookie?: never
     }
-    /** @description **Roles:** ADMIN, MANAGER, WAREHOUSE */
-    get: operations['getSuppliers_1']
+    /** @description **Roles:** ADMIN */
+    get: operations['getSuppliers']
     put?: never
     post?: never
     delete?: never
@@ -1837,7 +1874,6 @@ export interface components {
       id: number
       name: string
       manufacturer?: string
-      articleNo?: string
       description?: string
       weight?: number
       externalId?: string
@@ -1870,7 +1906,6 @@ export interface components {
       id: number
       manufacturer: string | null
       name: string | null
-      articleNo: string | null
       description: string | null
       /** Format: double */
       weight: number | null
@@ -2005,6 +2040,10 @@ export interface components {
       maxVolume: number | null
       /** Format: int32 */
       priority: number
+    }
+    ProductCategoryRequest: {
+      name: string
+      description?: string | null
     }
     DemoteRequest: {
       /** @enum {string} */
@@ -2188,8 +2227,8 @@ export interface components {
       productName: string
       /** Format: uuid */
       sku: string
-      /** Format: int64 */
-      storehouseId: number | null
+      storehouseName: string | null
+      bookedStorehouseName: string | null
       produced: boolean
       message: string | null
     }
@@ -2409,7 +2448,6 @@ export interface components {
       productArticleNo: number
       name: string
       manufacturer?: string
-      articleNo?: string
       description?: string
       weight?: number
       externalId?: string
@@ -2488,7 +2526,6 @@ export interface components {
       name: string | null
       description: string | null
       sku: string
-      articleNo: string | null
       externalId: string | null
       weight: number | null
       /** Format: int32 */
@@ -2635,6 +2672,40 @@ export interface components {
       /** Format: int32 */
       size: number
     }
+    PageResponseProductionRunResponse: {
+      content: components['schemas']['ProductionRunResponse'][]
+      /** Format: int64 */
+      total: number
+      /** Format: int32 */
+      page: number
+      /** Format: int32 */
+      size: number
+    }
+    ProductionRunItemDto: {
+      productName: string | null
+      /** Format: uuid */
+      sku: string
+      /** Format: int64 */
+      componentStorehouseId: number
+      componentStorehouseName: string | null
+      /** Format: int64 */
+      storehouseId: number
+      storehouseName: string | null
+    }
+    ProductionRunResponse: {
+      /** Format: int64 */
+      id: number
+      /** Format: date-time */
+      producedAt: string
+      /** Format: int64 */
+      producedById: number | null
+      producedByName: string
+      items: components['schemas']['ProductionRunItemDto'][]
+    }
+    SseEmitter: {
+      /** Format: int64 */
+      timeout?: number
+    }
     PageResponsePickingOrderDto: {
       content: components['schemas']['PickingOrderDto'][]
       /** Format: int64 */
@@ -2714,6 +2785,7 @@ export interface components {
         | 'RELEASE'
         | 'SHIPMENT_PROGRESS'
         | 'COMPLETE'
+        | 'CLOSE'
       /** @enum {string} */
       trigger: 'MANUAL' | 'COMPUTED'
       actors: (
@@ -3004,19 +3076,14 @@ export interface components {
       /** Format: int32 */
       size: number
     }
-    PageResponseSupplierResponse: {
-      content: components['schemas']['SupplierResponse'][]
+    PageResponseComponentResponseDto: {
+      content: components['schemas']['ComponentResponseDto'][]
       /** Format: int64 */
       total: number
       /** Format: int32 */
       page: number
       /** Format: int32 */
       size: number
-    }
-    SupplierResponse: {
-      /** Format: int64 */
-      id: number
-      name: string
     }
     SupplierResolution: {
       /** Format: uuid */
@@ -3029,6 +3096,15 @@ export interface components {
     }
     PageResponseRequestComponentResponse: {
       content: components['schemas']['RequestComponentResponse'][]
+      /** Format: int64 */
+      total: number
+      /** Format: int32 */
+      page: number
+      /** Format: int32 */
+      size: number
+    }
+    PageResponseProductCategoryDto: {
+      content: components['schemas']['ProductCategoryDto'][]
       /** Format: int64 */
       total: number
       /** Format: int32 */
@@ -3316,9 +3392,14 @@ export interface operations {
       }
     }
   }
-  getComponents: {
+  getCategories: {
     parameters: {
-      query?: never
+      query?: {
+        page?: number
+        size?: number
+        sort?: string
+        order?: string
+      }
       header?: never
       path?: never
       cookie?: never
@@ -3331,7 +3412,230 @@ export interface operations {
           [name: string]: unknown
         }
         content: {
-          'application/json': components['schemas']['ComponentResponseDto'][]
+          'application/json': components['schemas']['PageResponseProductCategoryDto']
+        }
+      }
+      /** @description Not logged in, or the session has expired - log in again. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description The logged-in user holds none of the roles in x-roles, or may not touch this particular resource. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Rate limit exceeded; Retry-After says for how many seconds. */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Any other error. A failed bean validation (400) answers a map of field to message; everything else (400, 404, 409, 500, ...) answers ErrorDetails. */
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['ErrorDetails']
+            | components['schemas']['ValidationErrors']
+        }
+      }
+    }
+  }
+  createCategory: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ProductCategoryRequest']
+      }
+    }
+    responses: {
+      /** @description Created */
+      201: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ProductCategoryDto']
+        }
+      }
+      /** @description Not logged in, or the session has expired - log in again. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description The logged-in user holds none of the roles in x-roles, or may not touch this particular resource. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Rate limit exceeded; Retry-After says for how many seconds. */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Any other error. A failed bean validation (400) answers a map of field to message; everything else (400, 404, 409, 500, ...) answers ErrorDetails. */
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['ErrorDetails']
+            | components['schemas']['ValidationErrors']
+        }
+      }
+    }
+  }
+  updateCategory: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: number
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ProductCategoryRequest']
+      }
+    }
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ProductCategoryDto']
+        }
+      }
+      /** @description Not logged in, or the session has expired - log in again. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description The logged-in user holds none of the roles in x-roles, or may not touch this particular resource. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Rate limit exceeded; Retry-After says for how many seconds. */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Any other error. A failed bean validation (400) answers a map of field to message; everything else (400, 404, 409, 500, ...) answers ErrorDetails. */
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['ErrorDetails']
+            | components['schemas']['ValidationErrors']
+        }
+      }
+    }
+  }
+  deleteCategory: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        id: number
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description No Content */
+      204: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Not logged in, or the session has expired - log in again. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description The logged-in user holds none of the roles in x-roles, or may not touch this particular resource. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Rate limit exceeded; Retry-After says for how many seconds. */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Any other error. A failed bean validation (400) answers a map of field to message; everything else (400, 404, 409, 500, ...) answers ErrorDetails. */
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['ErrorDetails']
+            | components['schemas']['ValidationErrors']
+        }
+      }
+    }
+  }
+  getComponents: {
+    parameters: {
+      query?: {
+        page?: number
+        size?: number
+        sort?: string
+        order?: string
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['PageResponseComponentResponseDto']
         }
       }
       /** @description Not logged in, or the session has expired - log in again. */
@@ -3424,12 +3728,12 @@ export interface operations {
       }
     }
   }
-  getComponentByArticleNo: {
+  getComponentByExternalId: {
     parameters: {
       query?: never
       header?: never
       path: {
-        articleNo: string
+        externalId: string
       }
       cookie?: never
     }
@@ -3563,63 +3867,6 @@ export interface operations {
         }
         content: {
           'application/json': components['schemas']['PageResponseRequestComponentResponse']
-        }
-      }
-      /** @description Not logged in, or the session has expired - log in again. */
-      401: {
-        headers: {
-          [name: string]: unknown
-        }
-        content?: never
-      }
-      /** @description The logged-in user holds none of the roles in x-roles, or may not touch this particular resource. */
-      403: {
-        headers: {
-          [name: string]: unknown
-        }
-        content?: never
-      }
-      /** @description Rate limit exceeded; Retry-After says for how many seconds. */
-      429: {
-        headers: {
-          [name: string]: unknown
-        }
-        content?: never
-      }
-      /** @description Any other error. A failed bean validation (400) answers a map of field to message; everything else (400, 404, 409, 500, ...) answers ErrorDetails. */
-      default: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json':
-            | components['schemas']['ErrorDetails']
-            | components['schemas']['ValidationErrors']
-        }
-      }
-    }
-  }
-  getSuppliers: {
-    parameters: {
-      query?: {
-        page?: number
-        size?: number
-        sort?: string
-        order?: string
-      }
-      header?: never
-      path?: never
-      cookie?: never
-    }
-    requestBody?: never
-    responses: {
-      /** @description OK */
-      200: {
-        headers: {
-          [name: string]: unknown
-        }
-        content: {
-          'application/json': components['schemas']['PageResponseSupplierResponse']
         }
       }
       /** @description Not logged in, or the session has expired - log in again. */
@@ -4222,6 +4469,7 @@ export interface operations {
           | 'PACKED'
           | 'READY_FOR_DISPATCH'
           | 'CANCELLED'
+        orderNo?: number
       }
       header?: never
       path?: never
@@ -4320,6 +4568,7 @@ export interface operations {
   getOrderItems: {
     parameters: {
       query?: {
+        orderNo?: number
         page?: number
         size?: number
         sort?: string
@@ -5391,6 +5640,7 @@ export interface operations {
           | 'PACKED'
           | 'READY_FOR_DISPATCH'
           | 'CANCELLED'
+        orderNo?: number
       }
       header?: never
       path?: never
@@ -6064,6 +6314,7 @@ export interface operations {
         sort?: string
         status?: 'ACTIVE' | 'RELEASED' | 'CONSUMED'
         order?: string
+        orderNo?: number
       }
       header?: never
       path?: never
@@ -6238,6 +6489,115 @@ export interface operations {
         }
         content: {
           'application/json': components['schemas']['ProductionPageResponse']
+        }
+      }
+      /** @description Not logged in, or the session has expired - log in again. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description The logged-in user holds none of the roles in x-roles, or may not touch this particular resource. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Rate limit exceeded; Retry-After says for how many seconds. */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Any other error. A failed bean validation (400) answers a map of field to message; everything else (400, 404, 409, 500, ...) answers ErrorDetails. */
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['ErrorDetails']
+            | components['schemas']['ValidationErrors']
+        }
+      }
+    }
+  }
+  events: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'text/event-stream': components['schemas']['SseEmitter']
+        }
+      }
+      /** @description Not logged in, or the session has expired - log in again. */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description The logged-in user holds none of the roles in x-roles, or may not touch this particular resource. */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Rate limit exceeded; Retry-After says for how many seconds. */
+      429: {
+        headers: {
+          [name: string]: unknown
+        }
+        content?: never
+      }
+      /** @description Any other error. A failed bean validation (400) answers a map of field to message; everything else (400, 404, 409, 500, ...) answers ErrorDetails. */
+      default: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json':
+            | components['schemas']['ErrorDetails']
+            | components['schemas']['ValidationErrors']
+        }
+      }
+    }
+  }
+  runs: {
+    parameters: {
+      query?: {
+        page?: number
+        size?: number
+        sort?: string
+        order?: string
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['PageResponseProductionRunResponse']
         }
       }
       /** @description Not logged in, or the session has expired - log in again. */
@@ -6500,7 +6860,7 @@ export interface operations {
       query?: never
       header?: never
       path: {
-        id: number
+        articleNo: number
       }
       cookie?: never
     }
@@ -6558,7 +6918,7 @@ export interface operations {
       query?: never
       header?: never
       path: {
-        id: number
+        articleNo: number
       }
       cookie?: never
     }
@@ -8975,7 +9335,7 @@ export interface operations {
       }
     }
   }
-  getSuppliers_1: {
+  getSuppliers: {
     parameters: {
       query?: {
         page?: number

@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link, useRouter, useSearch } from '@tanstack/react-router'
 import { useRef, useState, type SubmitEvent } from 'react'
+import { AccountPicker } from './AccountPicker'
 import { fetchMe, login, meQueryKey } from './auth'
 import { ApiError } from '../../shared/api/client'
 import { safeRedirect } from './redirect'
@@ -30,6 +31,7 @@ export function LoginPage() {
   const queryClient = useQueryClient()
   const router = useRouter()
   const { redirect } = useSearch({ from: '/login' })
+  const usernameRef = useRef<HTMLInputElement>(null)
   const passwordRef = useRef<HTMLInputElement>(null)
   const [validated, setValidated] = useState(false)
 
@@ -55,6 +57,17 @@ export function LoginPage() {
     },
   })
 
+  /** An account from the list: its user name goes into the form, and the password is what is left to type. */
+  function pick(username: string) {
+    if (!usernameRef.current || !passwordRef.current) return
+    usernameRef.current.value = username
+    // A password typed for another account is not this one's.
+    passwordRef.current.value = ''
+    passwordRef.current.focus()
+    signIn.reset()
+    setValidated(false)
+  }
+
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
@@ -70,7 +83,8 @@ export function LoginPage() {
   }
 
   return (
-    <main className="min-vh-100 d-flex align-items-center justify-content-center bg-body-tertiary p-3">
+    <main className="login-page min-vh-100 d-flex flex-column align-items-center gap-3 bg-body-tertiary p-3">
+      <AccountPicker onPick={pick} />
       <div className="card shadow-sm w-100" style={{ maxWidth: '24rem' }}>
         <div className="card-body p-4">
           <h1 className="h4 mb-1">Supply Chain Management</h1>
@@ -96,6 +110,7 @@ export function LoginPage() {
                 name="usernameOrEmail"
                 type="text"
                 className="form-control"
+                ref={usernameRef}
                 autoComplete="username"
                 autoFocus
                 required

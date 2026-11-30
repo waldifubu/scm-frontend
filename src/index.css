@@ -459,3 +459,39 @@
     opacity: 0.3;
   }
 }
+
+/*
+ * The green dot in the top bar: production results nobody here has looked at yet. It sits on a white disc, because
+ * the bar takes the user's own colour, which may be green itself.
+ */
+.production-dot-link {
+  display: inline-flex;
+  padding: 0.35rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.production-dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: #2ecc71;
+  animation: production-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes production-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .production-dot {
+    animation: none;
+  }
+}
+
+/* The login form alone stays in the middle of the page; under the account list it follows the list. */
+.login-page > :only-child {
+  margin-block: auto;
+}

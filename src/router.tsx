@@ -27,6 +27,7 @@ import { ShipmentsPage } from './features/shipments/ShipmentsPage'
 import { ShipmentDetailsPage } from './features/shipments/ShipmentDetailsPage'
 import { StockOverviewPage } from './features/stock/StockOverviewPage'
 import { StockPage } from './features/stock/StockPage'
+import { ProductionPage } from './features/production/ProductionPage'
 import { ComponentRequestsPage } from './features/components/ComponentRequestsPage'
 import { MyRequestsPage } from './features/components/MyRequestsPage'
 import { UsersPage } from './features/users/UsersPage'
@@ -222,6 +223,12 @@ const stockOverviewRoute = createRoute({
   component: StockOverviewPage,
 })
 
+const productionRoute = createRoute({
+  getParentRoute: () => authedRoute,
+  path: '/production',
+  component: ProductionPage,
+})
+
 const stockRoute = createRoute({
   getParentRoute: () => authedRoute,
   path: '/stock/storehouse/$storehouseId',
@@ -329,6 +336,7 @@ const routeTree = rootRoute.addChildren([
     myRequestsRoute,
     stockOverviewRoute,
     stockRoute,
+    productionRoute,
     componentsRoute.addChildren([componentDetailsRoute]),
     productsRoute.addChildren([productDetailsRoute, productSkuRoute, productEditRoute]),
     ordersRoute.addChildren([orderDetailsRoute]),
