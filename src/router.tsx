@@ -47,6 +47,16 @@ import { NewOrderDetailsPage } from './features/orders/NewOrderDetailsPage'
 import { NewOrderPage } from './features/orders/NewOrderPage'
 import { NotFoundPage } from './features/home/NotFoundPage'
 
+/**
+ * Who is logged in, from the cache if it knows, else from `/me`. `staleTime: 'static'` keeps what
+ * `ensureQueryData` did: cached data counts however old it is, because a stale "yes" is corrected by the first
+ * 401 anywhere (see `queryClient`) and a guard that asked again every five minutes would add a call per
+ * navigation.
+ */
+function whoIsLoggedIn(client: QueryClient) {
+  return client.query({ ...meQueryOptions, staleTime: 'static' })
+}
+
 /** What every route's `beforeLoad` can reach: the cache the session lives in. */
 interface RouterContext {
   queryClient: QueryClient
@@ -69,7 +79,7 @@ const loginRoute = createRoute({
     redirect: typeof search.redirect === 'string' ? search.redirect : undefined,
   }),
   beforeLoad: async ({ context }) => {
-    const user = await context.queryClient.ensureQueryData(meQueryOptions)
+    const user = await whoIsLoggedIn(context.queryClient)
     if (user) throw redirect({ to: '/' })
   },
   component: LoginPage,
@@ -80,7 +90,7 @@ const registerRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/register',
   beforeLoad: async ({ context }) => {
-    const user = await context.queryClient.ensureQueryData(meQueryOptions)
+    const user = await whoIsLoggedIn(context.queryClient)
     if (user) throw redirect({ to: '/' })
   },
   component: RegisterPage,
@@ -95,7 +105,7 @@ const authedRoute = createRoute({
   getParentRoute: () => rootRoute,
   id: 'authed',
   beforeLoad: async ({ context, location }) => {
-    const user = await context.queryClient.ensureQueryData(meQueryOptions)
+    const user = await whoIsLoggedIn(context.queryClient)
     if (!user) {
       throw redirect({
         to: '/login',

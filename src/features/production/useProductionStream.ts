@@ -30,7 +30,7 @@ export function useProductionStream(enabled: boolean) {
         onOpen: () => read(productionKey),
         onRun: () => read(productionKey, ['stock'], ['products']),
         // Through the query cache, so a session that is really over sends the user to the login.
-        recover: () => queryClient.fetchQuery({ ...latestRunQueryOptions, staleTime: 0 }),
+        recover: () => queryClient.query({ ...latestRunQueryOptions, staleTime: 0 }),
       })
     }
 
